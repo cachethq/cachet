@@ -7,6 +7,35 @@ log() {
     printf '[orb setup] %s\n' "$1"
 }
 
+log 'Installing Cachet preview fonts'
+
+font_packages=(fontconfig fonts-inter fonts-dejavu-core fonts-liberation2 fonts-roboto fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji)
+missing_font_packages=()
+for package in "${font_packages[@]}"; do
+    dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q 'install ok installed' || missing_font_packages+=("$package")
+done
+
+if ((${#missing_font_packages[@]})); then
+    sudo apt-get update
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${missing_font_packages[@]}"
+fi
+
+# Headless Chromium can resolve system-ui through the Linux sans-serif default.
+sudo tee /etc/fonts/conf.d/99-cachet-orb.conf >/dev/null <<'EOF'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+    <alias binding="strong">
+        <family>system-ui</family>
+        <prefer><family>Inter</family></prefer>
+    </alias>
+    <alias binding="strong">
+        <family>sans-serif</family>
+        <prefer><family>Inter</family></prefer>
+    </alias>
+</fontconfig>
+EOF
+
 log 'Installing the PHP 8.4 toolchain'
 
 source /etc/os-release
