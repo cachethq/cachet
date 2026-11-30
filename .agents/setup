@@ -9,6 +9,15 @@ log() {
 
 log 'Installing the PHP 8.4 toolchain'
 
+source /etc/os-release
+php_source=/etc/apt/sources.list.d/php.list
+bookworm_php_source='deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ bookworm main'
+
+# Remove only the source written by the old setup when it ran on Debian 13.
+if [[ "$VERSION_CODENAME" == trixie && -f "$php_source" && "$(cat "$php_source")" == "$bookworm_php_source" ]]; then
+    sudo rm -- "$php_source"
+fi
+
 prerequisites=(ca-certificates curl gnupg)
 missing_prerequisites=()
 for package in "${prerequisites[@]}"; do
@@ -18,14 +27,6 @@ done
 if ((${#missing_prerequisites[@]})); then
     sudo apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "${missing_prerequisites[@]}"
-fi
-
-if [[ ! -f /etc/apt/sources.list.d/php.list ]]; then
-    curl -fsSL https://packages.sury.org/debsuryorg-archive-keyring.deb -o /tmp/debsuryorg-archive-keyring.deb
-    sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
-    rm /tmp/debsuryorg-archive-keyring.deb
-    echo 'deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ bookworm main' \
-        | sudo tee /etc/apt/sources.list.d/php.list >/dev/null
 fi
 
 php_packages=(
@@ -45,8 +46,16 @@ for package in "${php_packages[@]}"; do
 done
 
 if ((${#missing_php_packages[@]})); then
+    # Debian 13 ships PHP 8.4; Debian 12 needs the Sury repository.
+    if [[ "$VERSION_CODENAME" == bookworm && ! -f "$php_source" ]]; then
+        curl -fsSL https://packages.sury.org/debsuryorg-archive-keyring.deb -o /tmp/debsuryorg-archive-keyring.deb
+        sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
+        rm /tmp/debsuryorg-archive-keyring.deb
+        printf '%s\n' "$bookworm_php_source" | sudo tee "$php_source" >/dev/null
+    fi
+
     sudo apt-get update
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "${missing_php_packages[@]}"
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${missing_php_packages[@]}"
 fi
 
 if [[ "$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')" != '8.4' ]]; then
