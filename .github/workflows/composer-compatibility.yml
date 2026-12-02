@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   lockfile:
-    name: Generate lockfile on PHP 8.3
+    name: Generate lockfile on PHP 8.4
     runs-on: ubuntu-latest
 
     outputs:
@@ -28,7 +28,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           extensions: mbstring, pdo_sqlite
           coverage: none
 
@@ -61,7 +61,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.3', '8.4', '8.5']
+        php: ['8.4', '8.5', '8.6']
 
     steps:
       - name: Checkout code
@@ -95,7 +95,7 @@ jobs:
     steps:
       - name: Report stale lockfile
         run: |
-          echo "composer.lock must be regenerated with PHP 8.3 and committed."
+          echo "composer.lock must be regenerated with PHP 8.4 and committed."
           exit 1
 
   commit-lockfile:
