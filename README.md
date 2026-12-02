@@ -25,7 +25,7 @@ For more information on the Cachet rebuild and our plans for 3.x, you can read t
 
 ## Requirements
 
-- PHP 8.3 or later
+- PHP 8.4.1 or later (required by the locked dependencies)
 - [Composer](https://getcomposer.org)
 - A supported database: MariaDB, MySQL, PostgreSQL or SQLite
 
