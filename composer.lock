@@ -510,12 +510,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/cachethq/core.git",
-                "reference": "83e4c903214ea64288c4ad966fa3f0025a44bdfa"
+                "reference": "87fce5585f9c2330fec809c2d87454c35e6f55e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cachethq/core/zipball/83e4c903214ea64288c4ad966fa3f0025a44bdfa",
-                "reference": "83e4c903214ea64288c4ad966fa3f0025a44bdfa",
+                "url": "https://api.github.com/repos/cachethq/core/zipball/87fce5585f9c2330fec809c2d87454c35e6f55e0",
+                "reference": "87fce5585f9c2330fec809c2d87454c35e6f55e0",
                 "shasum": ""
             },
             "require": {
@@ -534,7 +534,7 @@
                 "laravel/mcp": "^0.8",
                 "laravel/sanctum": "^4.0",
                 "nesbot/carbon": "^2.70|^3.0",
-                "php": "^8.3",
+                "php": "^8.4",
                 "spatie/laravel-data": "^4.11",
                 "spatie/laravel-query-builder": "^6.3",
                 "spatie/laravel-settings": "^3.2",
@@ -597,8 +597,8 @@
                 "issues": "https://github.com/cachethq/core/issues",
                 "source": "https://github.com/cachethq/core"
             },
-            "time": "2026-12-02T14:39:53+00:00",
-            "published-time": "2026-12-02T14:42:05+00:00"
+            "time": "2026-12-02T15:09:20+00:00",
+            "published-time": "2026-12-02T15:09:26+00:00"
         },
         {
             "name": "carbonphp/carbon-doctrine-types",
