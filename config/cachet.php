@@ -262,30 +262,6 @@ return [
 
     /*
      |--------------------------------------------------------------------------
-     | Cachet Supported Locales
-     |--------------------------------------------------------------------------
-     |
-     | Configure which locales are supported by Cachet.
-     |
-     */
-    'supported_locales' => [
-        'de' => 'Deutsch (DE)',
-        'de_AT' => 'Deutsch (AT)',
-        'de_CH' => 'Deutsch (CH)',
-        'en' => 'English',
-        'en_GB' => 'English (UK)',
-        'es_ES' => 'Spanish (ES)',
-        'ko' => '한국어',
-        'nl' => 'Nederlands',
-        'ph' => 'Filipino',
-        'pt_BR' => 'Português (BR)',
-        'pt_PT' => 'Português (PT)',
-        'zh_CN' => '简体中文',
-        'zh_TW' => '繁體中文',
-    ],
-
-    /*
-     |--------------------------------------------------------------------------
      | Cachet Demo Mode
      |--------------------------------------------------------------------------
      |
