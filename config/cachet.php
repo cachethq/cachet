@@ -297,6 +297,7 @@ return [
      |
      */
     'feed' => [
+        'enabled' => env('CACHET_FEED_ENABLED', true),
         'uri' => env('CACHET_FEED_URI', 'https://blog.cachethq.io/rss'),
         'cache' => env('CACHET_FEED_CACHE', 3600),
     ],
