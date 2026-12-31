@@ -32,6 +32,13 @@ it('serves the dashboard login page', function () {
     $this->get('/dashboard/login')->assertOk();
 });
 
+it('redirects guests from the email verification link to the login page', function () {
+    // The verification route sits behind `auth`; a guest opening the emailed
+    // link must be redirected, not get a 500 from a missing `login` route.
+    $this->get('/verify-email/1/abc')
+        ->assertRedirect('/dashboard/login');
+});
+
 it('serves the dashboard to authenticated users', function () {
     $user = User::forceCreate([
         'name' => 'Test User',
